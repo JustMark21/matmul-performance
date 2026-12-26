@@ -1,0 +1,13 @@
+/hello
+/practice
+/matmul*
+/sum_matrix
+/two_parts
+/gpu_*
+/run-*
+/view-*
+/hpctoolkit-*
+/.venv/
+src/hello.cpp
+src/practice.cpp
+LOG.md
