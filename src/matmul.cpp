@@ -2,6 +2,8 @@
 #include <vector>
 #include <random>
 #include <cmath>
+#include <chrono>
+
 std::vector<double> make_random_matrix(int n,int seed){
     std::vector<double> v(n * n, 0.0);
     std::mt19937 gen(seed);
@@ -61,7 +63,30 @@ void run_tests(){
     std::cout << "Identity difference: " << max_abs_diff(R, D) << "\n";
 }
 
-int main(){
-    run_tests();
+int main(int argc, char* argv[]){
+    if(argc < 2){
+        run_tests();
+        return 0;
+    }
+    std::string version = (std::string)argv[1];
+    double n = std::atoi(argv[2]);
+    std::vector<double> A = make_random_matrix(n, 42);
+    std::vector<double> B = make_random_matrix(n, 43);
+
+    double best_time = 1e9;
+    for(int i = 0; i < 3; i++){
+        std::vector<double> C(n * n, 0.0);
+        auto start = std::chrono::steady_clock::now();
+            matmul_ijk(A, B, C, n);
+        auto end = std::chrono::steady_clock::now();
+        double seconds = std::chrono::duration<double>(end - start).count();
+        if(seconds < best_time){
+            best_time = seconds;
+        }
+    }
+    double GFLOP_sec = (2*n*n*n) / (best_time * 1e9);
+
+    std::cout << version << ", " << n << ", " << best_time << ", " << GFLOP_sec << "\n";
+    
     return 0;
 }
