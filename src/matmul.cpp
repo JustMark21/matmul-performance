@@ -75,7 +75,7 @@ void run_tests(){
 
     std::vector<double> E(n * n, 0.0);
     matmul_ikj(R, I, E, n);
-    std::cout << "Identity difference ikj: " << max_abs_diff(R, D) << "\n";
+    std::cout << "Identity difference ikj: " << max_abs_diff(R, E) << "\n";
 
 }
 
