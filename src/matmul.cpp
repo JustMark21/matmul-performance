@@ -24,6 +24,16 @@ void matmul_ijk(const std::vector<double>& A, const std::vector<double>& B, std:
     }
 }
 
+void matmul_ikj(const std::vector<double>& A, const std::vector<double>& B, std::vector<double>& C, int n){
+    for(int i = 0; i < n; i++){
+        for(int k = 0; k < n; k++){
+            for(int j = 0; j < n; j++){
+                C[i * n + j] += A[i * n + k] * B[k * n + j];
+            }
+        }
+    }
+}
+
 void printMatrix(const std::vector<double>& M, int n){
     for(int i = 0; i < n; i++){
         for(int j = 0; j < n; j++){
@@ -59,8 +69,14 @@ void run_tests(){
         I[i * n + i] = 1.0;
     }
     std::vector<double> D(n * n, 0.0);
+
     matmul_ijk(R, I, D, n);
-    std::cout << "Identity difference: " << max_abs_diff(R, D) << "\n";
+    std::cout << "Identity difference ijk: " << max_abs_diff(R, D) << "\n";
+
+    std::vector<double> E(n * n, 0.0);
+    matmul_ikj(R, I, E, n);
+    std::cout << "Identity difference ikj: " << max_abs_diff(R, D) << "\n";
+
 }
 
 int main(int argc, char* argv[]){
@@ -79,6 +95,9 @@ int main(int argc, char* argv[]){
         auto start = std::chrono::steady_clock::now();
         if(version == "ijk"){
             matmul_ijk(A, B, C, n);
+        }
+        if(version == "ikj"){
+            matmul_ikj(A, B, C, n);
         }
         auto end = std::chrono::steady_clock::now();
         double seconds = std::chrono::duration<double>(end - start).count();
