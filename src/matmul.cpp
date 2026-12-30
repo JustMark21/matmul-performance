@@ -77,7 +77,9 @@ int main(int argc, char* argv[]){
     for(int i = 0; i < 3; i++){
         std::vector<double> C(n * n, 0.0);
         auto start = std::chrono::steady_clock::now();
+        if(version == "ijk"){
             matmul_ijk(A, B, C, n);
+        }
         auto end = std::chrono::steady_clock::now();
         double seconds = std::chrono::duration<double>(end - start).count();
         if(seconds < best_time){
