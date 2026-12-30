@@ -6,8 +6,8 @@ Work in progress. I write matrix multiplication in C++, measure its speed, and f
 
 - [x] Basic triple-loop (ijk) version on a flat, row-major array
 - [x] Correctness checks: a 2×2 case with a known answer, and a 256×256 random matrix times the identity
-- [ ] Time it at several matrix sizes
-- [ ] Profile it with HPCToolkit
+- [x] Time it at several matrix sizes
+- [x] Profile it with HPCToolkit
 - [ ] Try other loop orders and blocking
 - [ ] Use all CPU cores with OpenMP
 
