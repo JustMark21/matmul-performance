@@ -34,6 +34,48 @@ void matmul_ikj(const std::vector<double>& A, const std::vector<double>& B, std:
     }
 }
 
+void matmul_jik(const std::vector<double>& A, const std::vector<double>& B, std::vector<double>& C, int n){
+    for(int j = 0; j < n; j++){
+        for(int i = 0; i < n; i++){
+            for(int k = 0; k < n; k++){
+                C[i * n + j] += A[i * n + k] * B[k * n + j];
+            }
+        }
+    }
+}
+
+void matmul_jki(const std::vector<double>& A, const std::vector<double>& B, std::vector<double>& C, int n){
+    for(int j = 0; j < n; j++){
+        for(int k = 0; k < n; k++){
+            for(int i = 0; i < n; i++){
+                C[i * n + j] += A[i * n + k] * B[k * n + j];
+            }
+        }
+    }
+}
+
+void matmul_kij(const std::vector<double>& A, const std::vector<double>& B, std::vector<double>& C, int n){
+    for(int k = 0; k < n; k++){
+        for(int i = 0; i < n; i++){
+            for(int j = 0; j < n; j++){
+                C[i * n + j] += A[i * n + k] * B[k * n + j];
+            }
+        }
+    }
+}
+
+void matmul_kji(const std::vector<double>& A, const std::vector<double>& B, std::vector<double>& C, int n){
+    for(int k = 0; k < n; k++){
+        for(int j = 0; j < n; j++){
+            for(int i = 0; i < n; i++){
+                C[i * n + j] += A[i * n + k] * B[k * n + j];
+            }
+        }
+    }
+}
+
+
+
 void printMatrix(const std::vector<double>& M, int n){
     for(int i = 0; i < n; i++){
         for(int j = 0; j < n; j++){
@@ -98,6 +140,18 @@ int main(int argc, char* argv[]){
         }
         if(version == "ikj"){
             matmul_ikj(A, B, C, n);
+        }
+        if(version == "jik"){
+            matmul_jik(A, B, C, n);
+        }
+        if(version == "jki"){
+            matmul_jki(A, B, C, n);
+        }
+        if(version == "kij"){
+            matmul_kij(A, B, C, n);
+        }
+        if(version == "kji"){
+            matmul_kji(A, B, C, n);
         }
         auto end = std::chrono::steady_clock::now();
         double seconds = std::chrono::duration<double>(end - start).count();
