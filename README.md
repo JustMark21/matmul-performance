@@ -44,4 +44,4 @@ The ikj version:
 
 ## What I learned
 
-I learned that the inner loop should move through the numbers that are right next to the current value. I also tested this on a simpler program that sums a 4096 x 4096 matrix, and going row by row was about 20 times faster than column by column. Additionally, compiler flags matter, because changing `-O2` to `-O3` took ikj from 0.31 to 0.18 seconds.
+The inner loop should move through the numbers that are right next to the current value. I also tested this on a simpler program that sums a 4096 x 4096 matrix, and going row by row was about 20 times faster than column by column. Additionally, compiler flags matter, because when I changed `-O2` to `-O3` took ikj from 0.18 seconds instead of 0.31.
